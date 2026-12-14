@@ -4,12 +4,7 @@ def _sigmoid(z: np.ndarray) -> np.ndarray:
     """
     Returns elementwise sigmoid values.
     """
-    z = np.asarray(z, dtype=float)
-    return np.where(
-        z >= 0,
-        1.0 / (1.0 + np.exp(-z)),
-        np.exp(z) / (1.0 + np.exp(z)),
-    )
+    return 1/(1+(1/np.exp(z)))
 
 def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, steps: int = 1000) -> tuple[np.ndarray, float]:
     """
