@@ -14,12 +14,12 @@ def adam_step(
     """
     Returns (param_new, m_new, v_new) as NumPy arrays.
     """
-    m=np.array(m)
-    v=np.array(v)
+    m=beta1*np.array(m)
+    v=beta2*np.array(v)
     grad=np.array(grad)
     
-    m = beta1*m + (1-beta1)*grad
-    v = beta2*v + (1-beta2)*grad**2
+    m += (1-beta1)*grad
+    v += (1-beta2)*grad**2
     dm = m/(1-beta1**t)
     dv = v/(1-beta2**t)
 
