@@ -13,7 +13,11 @@ def embed_tokens(embedding: nn.Embedding, tokens: torch.Tensor, d_model: int) ->
     """
     Returns scaled token embeddings.
     """
-    a=[]
+
+    return embedding(tokens)*d_model**(1/2)
+    '''a=[]
+    
     for i in tokens:
         a.append(embedding(i)*d_model**(1/2))
-    return torch.stack(a)
+    return torch.tensor(a)'''
+    pass
