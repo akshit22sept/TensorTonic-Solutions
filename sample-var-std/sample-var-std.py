@@ -6,6 +6,5 @@ def sample_var_std(x: list) -> dict:
     l = len(x)
     m = sum(x)/l
     v = 1/(l-1) * sum([(i-m)**2 for i in x])
-    d = v**(1/2)
-    return {"variance":v,"standard_deviation":d}
+    return {"variance":v,"standard_deviation":v**(1/2)}
     pass
