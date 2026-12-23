@@ -6,7 +6,7 @@ def cosine_similarity(a: list, b: list) -> float:
     """
     a = np.array(a)
     b = np.array(b)
-    if (a==0).all() or (b==0).all():
+    if np.linalg.norm(a)*np.linalg.norm(b) == 0:
         return 0
     return np.dot(a,b)/(np.linalg.norm(a)*np.linalg.norm(b))
     pass
