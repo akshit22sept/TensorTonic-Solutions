@@ -8,5 +8,5 @@ def cosine_similarity(a: list, b: list) -> float:
     b = np.array(b)
     if (a==0).all() or (b==0).all():
         return 0
-    return np.dot(a,b)/(np.sqrt(a.dot(a))*np.sqrt(b.dot(b)))
+    return np.dot(a,b)/(np.linalg.norm(a)*np.linalg.norm(b))
     pass
